@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dxsvr1hewfjyx"]
+
+[ext_resource type="Script" uid="uid://c2dsjj4prcjus" path="res://Scripts/Actors/PlayerController.cs" id="1_player"]
+[ext_resource type="Script" uid="uid://dwpnoeqri125q" path="res://Scripts/Actors/Enemy.cs" id="2_enemy"]
+[ext_resource type="Script" uid="uid://c2meu2lxftlkn" path="res://Scripts/Core/StateMachine.cs" id="3_machine"]
+[ext_resource type="Script" uid="uid://ca7bugm7w43a3" path="res://Scripts/UI/DemoHUD.cs" id="4_hud"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(30, 0.5, 30)
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.16, 0.19, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(30, 0.5, 30)
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="PlayerMaterial"]
+albedo_color = Color(0.15, 0.55, 0.95, 1)
+
+[sub_resource type="CapsuleMesh" id="PlayerMesh"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="EnemyShape"]
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="EnemyMaterial"]
+albedo_color = Color(0.85, 0.18, 0.12, 1)
+
+[sub_resource type="CapsuleMesh" id="EnemyMesh"]
+height = 1.8
+
+[node name="Main" type="Node3D" unique_id=999828182]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=803407778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1877863381]
+shape = SubResource("FloorShape")
+
+[node name="FloorVisual" type="MeshInstance3D" parent="Floor" unique_id=1717219209]
+material_override = SubResource("FloorMaterial")
+mesh = SubResource("FloorMesh")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=964772964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 5)
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=576339153]
+shape = SubResource("PlayerShape")
+
+[node name="Visual" type="MeshInstance3D" parent="Player" unique_id=316230896]
+material_override = SubResource("PlayerMaterial")
+mesh = SubResource("PlayerMesh")
+
+[node name="Enemy" type="CharacterBody3D" parent="." unique_id=1534701222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -4)
+script = ExtResource("2_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=1856848375]
+shape = SubResource("EnemyShape")
+
+[node name="Visual" type="MeshInstance3D" parent="Enemy" unique_id=455655416]
+material_override = SubResource("EnemyMaterial")
+mesh = SubResource("EnemyMesh")
+
+[node name="StateMachine" type="Node" parent="Enemy" unique_id=1659459810]
+script = ExtResource("3_machine")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1739428869]
+transform = Transform3D(0.90630776, 0.34618863, -0.24240388, 0, 0.57357645, 0.81915206, 0.42261827, -0.74240386, 0.5198368, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1452826207]
+transform = Transform3D(1, 0, 0, 0, 0.6964924, 0.7175645, 0, -0.7175645, 0.6964924, 0, 15, 17)
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=957358216]
+script = ExtResource("4_hud")
+
+[node name="Info" type="Label" parent="HUD" unique_id=633903284]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 620.0
+offset_bottom = 150.0
+text = "Загрузка..."
